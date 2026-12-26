@@ -64,16 +64,6 @@ export default function Page() {
               </a>
             </div>
           </BlurFade>
-          <BlurFade delay={BLUR_FADE_DELAY * 3}>
-            <dl className="grid grid-cols-2 gap-x-6 gap-y-5 border-y py-6 sm:grid-cols-4">
-              {DATA.stats.map((stat) => (
-                <div key={stat.label.en} className="flex flex-col-reverse justify-end gap-1">
-                  <dt className="text-xs leading-snug text-muted-foreground">{t(stat.label)}</dt>
-                  <dd className="text-2xl font-semibold tracking-tight tabular-nums">{t(stat.value)}</dd>
-                </div>
-              ))}
-            </dl>
-          </BlurFade>
         </div>
       </section>
       <section id="about">
@@ -121,20 +111,11 @@ export default function Page() {
                   className="flex items-center gap-x-3 justify-between group"
                 >
                   <div className="flex items-center gap-x-3 flex-1 min-w-0">
-                    {education.logoUrl ? (
-                      <img
-                        src={education.logoUrl}
-                        alt={t(education.school)}
-                        className="size-8 md:size-10 p-1 border rounded-full shadow ring-2 ring-border overflow-hidden object-contain flex-none bg-white"
-                      />
-                    ) : (
-                      <div className="size-8 md:size-10 p-1 border rounded-full shadow ring-2 ring-border bg-muted flex-none flex items-center justify-center text-[10px] md:text-xs font-semibold text-muted-foreground">
-                        {education.school.en
-                          .split(" ")
-                          .map((w) => w[0])
-                          .join("")}
-                      </div>
-                    )}
+                    <img
+                      src={education.logoUrl}
+                      alt={t(education.school)}
+                      className="size-8 md:size-10 p-1 border rounded-full shadow ring-2 ring-border overflow-hidden object-contain flex-none bg-white"
+                    />
                     <div className="flex-1 min-w-0 flex flex-col gap-0.5">
                       <div className="font-semibold leading-none flex items-center gap-2">
                         {t(education.school)}

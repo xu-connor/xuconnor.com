@@ -1,15 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 "use client";
 import { useState } from "react";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
 import { DATA } from "@/data/resume";
-import { ChevronDown, ChevronRight } from "lucide-react";
-import { cn } from "@/lib/utils";
 import { useLang } from "@/lib/i18n";
 
 function LogoImage({ src, alt }: { src: string; alt: string }) {
@@ -32,66 +24,26 @@ function LogoImage({ src, alt }: { src: string; alt: string }) {
 }
 
 export default function WorkSection() {
-  const { lang, t } = useLang();
+  const { t } = useLang();
   return (
-    <Accordion
-      type="multiple"
-      defaultValue={DATA.work.slice(0, 1).map((work) => work.company.en + work.start)}
-      className="w-full grid gap-6"
-    >
+    <div className="grid w-full gap-6">
       {DATA.work.map((work) => (
-        <AccordionItem
+        <div
           key={work.company.en + work.start}
-          value={work.company.en + work.start}
-          className="w-full border-b-0 grid gap-2"
+          className="flex items-center justify-between gap-x-3"
         >
-          <AccordionTrigger className="hover:no-underline p-0 cursor-pointer transition-colors rounded-none group [&>svg]:hidden">
-            <div className="flex items-center gap-x-3 justify-between w-full text-left">
-              <div className="flex items-center gap-x-3 flex-1 min-w-0">
-                <LogoImage src={work.logoUrl} alt={t(work.company)} />
-                <div className="flex-1 min-w-0 gap-0.5 flex flex-col">
-                  <div className="font-semibold leading-none flex items-center gap-2">
-                    {t(work.company)}
-                    <span className="relative inline-flex items-center w-3.5 h-3.5">
-                      <ChevronRight
-                        className={cn(
-                          "absolute h-3.5 w-3.5 shrink-0 text-muted-foreground stroke-2 transition-all duration-300 ease-out",
-                          "translate-x-0 opacity-0",
-                          "group-hover:translate-x-1 group-hover:opacity-100",
-                          "group-data-[state=open]:opacity-0 group-data-[state=open]:translate-x-0"
-                        )}
-                      />
-                      <ChevronDown
-                        className={cn(
-                          "absolute h-3.5 w-3.5 shrink-0 text-muted-foreground stroke-2 transition-all duration-200",
-                          "opacity-0 rotate-0",
-                          "group-data-[state=open]:opacity-100 group-data-[state=open]:rotate-180"
-                        )}
-                      />
-                    </span>
-                  </div>
-                  <div className="font-sans text-sm text-muted-foreground">
-                    {t(work.title)}
-                  </div>
-                </div>
-              </div>
-              <div className="flex items-center gap-1 text-xs tabular-nums text-muted-foreground text-right flex-none">
-                <span>
-                  {work.start} - {work.end}
-                </span>
-              </div>
+          <div className="flex min-w-0 flex-1 items-center gap-x-3">
+            <LogoImage src={work.logoUrl} alt={t(work.company)} />
+            <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+              <div className="font-semibold leading-snug">{t(work.company)}</div>
+              <div className="font-sans text-sm text-muted-foreground">{t(work.title)}</div>
             </div>
-          </AccordionTrigger>
-          <AccordionContent className="p-0 ml-13 text-xs sm:text-sm text-muted-foreground">
-            <ul className="list-disc space-y-1.5 pl-4 pt-1 leading-relaxed">
-              {work.highlights[lang].map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </AccordionContent>
-        </AccordionItem>
+          </div>
+          <div className="flex-none text-right text-xs tabular-nums text-muted-foreground">
+            {work.start} - {work.end}
+          </div>
+        </div>
       ))}
-    </Accordion>
+    </div>
   );
 }
-

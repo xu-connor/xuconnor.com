@@ -59,18 +59,18 @@ export default function ProjectsSection() {
             </h2>
             <p className="text-muted-foreground md:text-lg/relaxed lg:text-base/relaxed xl:text-lg/relaxed text-balance text-center">
               {t({
-                zh: "一边在大厂把大模型做进业务，一边和 Coding Agent 把自己的点子做成产品。标着「在线试玩」的，点开就能玩。",
-                en: "LLMs in production at my internships, and my own ideas built with coding agents. Anything marked Play is one click away.",
+                zh: "有实习时做的，也有业余时间做的。带箭头的，点开就能玩、能用。",
+                en: "Some from my internships, some from my spare time. Anything with an arrow opens right away.",
               })}
             </p>
           </div>
         </div>
         <ProjectGroup
-          title={{ zh: "实习项目", en: "At work" }}
+          title={{ zh: "实习做的", en: "At work" }}
           projects={DATA.workProjects}
         />
         <ProjectGroup
-          title={{ zh: "个人作品", en: "On my own" }}
+          title={{ zh: "业余做的", en: "In my spare time" }}
           projects={DATA.projects}
         />
       </div>

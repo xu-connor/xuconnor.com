@@ -44,8 +44,8 @@ export default function ContactSection() {
         </h2>
         <p className="mx-auto max-w-lg text-muted-foreground text-balance">
           {t({
-            zh: "欢迎聊大模型应用、Agent、AIGC，或者一起做点好玩的东西。",
-            en: "Happy to chat about LLM applications, agents, AIGC, or building something fun together.",
+            zh: "想聊大模型、Agent、AIGC，或者玩了游戏想提意见，都可以找我。",
+            en: "Want to talk about LLMs, agents or AIGC, or have feedback on a game? Get in touch.",
           })}
         </p>
         <div className="flex flex-col sm:flex-row gap-3 mt-2">

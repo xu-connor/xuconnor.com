@@ -5,7 +5,7 @@ const STATUS = {
   live: { live: true, zh: "在线试玩", en: "Play" },
   production: { live: false, zh: "已落地", en: "Shipped" },
   family: { live: false, zh: "家人自用", en: "Private" },
-  beta: { live: false, zh: "开发完成", en: "Built" },
+  online: { live: true, zh: "在线使用", en: "Open" },
 } as const;
 
 export const DATA = {
@@ -15,20 +15,14 @@ export const DATA = {
   url: "https://xuconnor.com",
   location: { zh: "北京", en: "Beijing, China" },
   description: {
-    zh: "做大模型应用与 Agent 算法，也把自己的想法做成能玩、能用的产品。北航计算机硕士在读，2027 届。",
-    en: "I work on LLM applications and agents, and turn my own ideas into things people can play and use. CS master's student at Beihang University, class of 2027.",
-  },
+        zh: "北航计算机硕士在读，做大模型应用和 Agent，业余自己做小游戏。",
+        en: "CS master's student at Beihang University. I work on LLM applications and agents, and make small games on the side.",
+      },
   summary: {
-    zh: "我关心的是怎么让大模型在真实业务里稳定产出。在[字节跳动](/#work)，我参与把 AIGC 广告视频系统 **VideoFlow** 从方案做到上线，负责核心架构和生成链路；在[高德地图](/#work)，我用视觉和大模型算法把路线、图文资料的生产自动化。\n\n业余时间，我和 Coding Agent 搭档，独立做[小游戏和小工具](/#projects)：从玩法、美术到上线部署都自己来，有给大家玩的，也有专门给妈妈做的。\n\n本科就读于重庆大学计算机卓越班，以前 10% 的成绩保研北航。曾获国家奖学金、华为奖学金、美国大学生数学建模竞赛 Finalist。",
-    en: "I care about making LLMs deliver reliably in real products. At [ByteDance](/#work) I helped take **VideoFlow**, an AIGC ad-video system, from design to production, owning the core architecture and generation pipeline. At [Amap](/#work) I used vision models and LLMs to automate route and map-content production.\n\nIn my spare time I pair with coding agents to build [small games and tools](/#projects) on my own, from gameplay and art to deployment. Some are for everyone, and one is just for my mom.\n\nI did my bachelor's in the Elite CS Program at Chongqing University, graduating in the top 10%. Honors include the National Scholarship, Huawei Scholarship and MCM Finalist.",
-  },
-  stats: [
-    { value: { zh: "万级", en: "10K+" }, label: { zh: "日均自动生产广告素材", en: "ad creatives produced daily" } },
-    { value: { zh: "+8%", en: "+8%" }, label: { zh: "AIGC 素材点击率提升", en: "CTR lift from AIGC creatives" } },
-    { value: { zh: "1.02%", en: "1.02%" }, label: { zh: "素材 Badcase 率，原为 5.3%", en: "badcase rate, down from 5.3%" } },
-    { value: { zh: "5 款", en: "5" }, label: { zh: "可在线玩的小游戏", en: "games playable online" } },
-  ],
-  avatarUrl: "/me.jpg",
+        zh: "今年在[字节跳动](/#work)实习，参与搭建了 AIGC 广告视频系统 **VideoFlow**，负责核心架构和生成链路，从方案一路做到上线。再之前在[高德地图](/#work)，用视觉模型和大模型自动生产骑行、步行路线和地铁图文指引。\n\n工作之外，我喜欢和 Coding Agent 一起[做点小东西](/#projects)：有点开就能玩的小游戏，也有给妈妈记菜地的小本子。\n\n本科在重庆大学计算机卓越班，成绩前 10%，保研到北航。拿过国家奖学金、华为奖学金，美赛 Finalist。",
+        en: "This year I interned at [ByteDance](/#work), where I helped build **VideoFlow**, an AIGC ad-video system. I owned the core architecture and generation pipeline and saw it through from design to launch. Before that, at [Amap](/#work), I used vision models and LLMs to automate cycling and walking routes and metro guides.\n\nOutside work, I like [making small things](/#projects) with coding agents: games you can play in one click, and a notebook for my mom's vegetable garden.\n\nI studied in the Elite CS Program at Chongqing University and graduated in the top 10%. Honors include the National Scholarship, Huawei Scholarship and MCM Finalist.",
+      },
+  avatarUrl: "/avatar.jpg",
   skills: [
     {
       group: { zh: "大模型", en: "LLM" },
@@ -77,18 +71,6 @@ export const DATA = {
       logoUrl: "/logos/bytedance.png",
       start: "2026.03",
       end: "2026.09",
-      highlights: {
-        zh: [
-          "参与 AIGC 广告视频系统 VideoFlow 从方案设计到上线的完整建设，负责核心架构设计与生成链路研发",
-          "覆盖剧情、口播、前贴等生成策略，支撑日均万级素材自动生产，Badcase 率控制在 5% 以内",
-          "同广告位下，AIGC 素材比客户自提素材 CTR 高 8%、完播率高 12%，日均广告消耗 20 万元以上",
-        ],
-        en: [
-          "Helped build VideoFlow, an AIGC ad-video system, from design to production; owned the core architecture and generation pipeline",
-          "Covers story, voice-over and pre-roll strategies, producing 10K+ creatives a day with a badcase rate under 5%",
-          "Versus advertiser-made creatives in the same slots: CTR +8%, completion rate +12%, with 200K+ CNY in daily ad spend",
-        ],
-      },
     },
     {
       company: { zh: "字节跳动 · 生活服务", en: "ByteDance · Local Services" },
@@ -97,16 +79,6 @@ export const DATA = {
       logoUrl: "/logos/bytedance.png",
       start: "2025.09",
       end: "2026.02",
-      highlights: {
-        zh: [
-          "优化本地生活广告的补贴发券算法，负责联合发券的候选构建、排序目标融合与预算消耗链路",
-          "支撑双十一、双旦大促稳定投放",
-        ],
-        en: [
-          "Optimized coupon-subsidy algorithms for local-services ads: joint candidate generation, ranking objective fusion and budget pacing",
-          "Supported stable delivery through the Double 11 and New Year campaigns",
-        ],
-      },
     },
     {
       company: { zh: "阿里巴巴 · 高德地图", en: "Alibaba · Amap" },
@@ -115,16 +87,6 @@ export const DATA = {
       logoUrl: "/logos/amap.png",
       start: "2024.09",
       end: "2025.08",
-      highlights: {
-        zh: [
-          "研发骑步行轨迹提取、地铁图文引导等算法，综合运用语音识别、目标检测、OCR 与大模型",
-          "服务全国 Top 10 城市的图文资料生产与自动化审核，提升生产效率与审核准确率",
-        ],
-        en: [
-          "Built algorithms for cycling/hiking route extraction and metro visual guidance, combining ASR, object detection, OCR and LLMs",
-          "Automated map content production and review for China's top 10 cities, improving throughput and review accuracy",
-        ],
-      },
     },
   ],
   education: [
@@ -143,7 +105,7 @@ export const DATA = {
         zh: "计算机科学与技术（卓越班）· 本科",
         en: "B.Eng. in Computer Science (Elite Program)",
       },
-      logoUrl: "",
+      logoUrl: "/logos/cqu.png",
       start: "2019.09",
       end: "2024.06",
     },
@@ -155,8 +117,8 @@ export const DATA = {
       dates: { zh: "2026.04 – 2026.09", en: "2026.04 – 2026.09" },
       status: STATUS.production,
       description: {
-        zh: "面向短剧中插广告的端到端视频生产引擎。多模态大模型读懂剧情，向量召回加 LLM 精排选出短剧，再经剧本、分镜、视频生成、审核，产出可直接投放的素材。\n\n用 SFT + GRPO 训练多模态质检模型，**Badcase 率从 5.3% 降到 1.02%**。",
-        en: "An end-to-end engine for in-drama ad videos. Multimodal LLMs read the plot, vector recall plus LLM reranking pick the drama, then script, storyboard, generation and review produce ready-to-serve creatives.\n\nA multimodal QA model trained with SFT + GRPO **cut the badcase rate from 5.3% to 1.02%**.",
+        zh: "给短剧做中插广告的视频生成系统。先让多模态大模型读懂剧情，选出合适的短剧，再依次写剧本、画分镜、生成视频、审核，最后直接投放。\n\n我们用 SFT + GRPO 训练了一个质检模型，把 **Badcase 率从 5.3% 降到 1.02%**。",
+        en: "A system that generates mid-roll ads for short dramas. Multimodal LLMs read the plot and pick a suitable drama, then the pipeline writes the script, draws the storyboard, generates the video and reviews it, ready to serve.\n\nWe trained a QA model with SFT + GRPO that **cut the badcase rate from 5.3% to 1.02%**.",
       },
       technologies: ["Multimodal LLM", "Workflow", "SFT", "GRPO", "RAG"],
       image: "/projects/videoflow.webp",
@@ -167,8 +129,8 @@ export const DATA = {
       dates: { zh: "2024.11 – 2025.02", en: "2024.11 – 2025.02" },
       status: STATUS.production,
       description: {
-        zh: "把第三方平台的轨迹图片变成可导航路线。Mask2Former 分割出轨迹骨架，LightGlue 与高德底图匹配并估计几何变换，再映射成有序的道路序列。\n\n累计生成**万余条高质量路线，生产效率提升约 70%**。",
-        en: "Turns route images from third-party platforms into navigable routes. Mask2Former segments the track, LightGlue matches it to Amap tiles and estimates the transform, and the result maps to an ordered road sequence.\n\n**10K+ high-quality routes generated, about 70% faster production.**",
+        zh: "把一张路线截图变成能导航的路线。先用 Mask2Former 分割出轨迹，再用 LightGlue 和高德底图对齐，最后匹配到真实道路上。\n\n累计生成**一万多条高质量路线，生产效率提升约 70%**。",
+        en: "Turns a route screenshot into a route you can navigate. Mask2Former segments the track, LightGlue aligns it with the Amap base map, and the result is matched to real roads.\n\n**10K+ high-quality routes generated, about 70% faster.**",
       },
       technologies: ["Mask2Former", "LightGlue", "Computer Vision", "GIS"],
       image: "/projects/route.webp",
@@ -181,8 +143,8 @@ export const DATA = {
       dates: { zh: "2026.11 – 至今", en: "2026.11 – Present" },
       status: STATUS.live,
       description: {
-        zh: "治愈系收纳游戏：把满屋杂物分门别类装进箱子，一关一关把房间收拾干净。已有 2 个章节、54 关，带排行榜。",
-        en: "A cozy tidying puzzle: sort the clutter into the right boxes and clean up room by room. Two chapters, 54 levels and a leaderboard.",
+        zh: "把满屋子的杂物分好类、装进箱子，一间一间收拾干净。目前有 2 个章节、54 关，还有排行榜可以比一比。",
+        en: "Sort the clutter, pack the boxes, and tidy up one room at a time. Two chapters and 54 levels so far, with a leaderboard.",
       },
       technologies: ["Cocos Creator", "TypeScript", "Python"],
       image: "/projects/tidy-nook.webp",
@@ -193,8 +155,8 @@ export const DATA = {
       dates: { zh: "2026.12", en: "2026.12" },
       status: STATUS.live,
       description: {
-        zh: "一个「往」字里能拆出多少个字？划选笔画，找出藏在里面的汉字。共 200 关、3,352 个答案，由自研算法按笔画自动出题，并用人工标注评估质量。",
-        en: "How many characters hide inside one? Select strokes to find them all. 200 levels and 3,352 answers, generated stroke by stroke with my own pipeline and evaluated against human labels.",
+        zh: "一个「往」字里藏着多少个字？选中几笔，拼出一个就算找到。一共 200 关、3,352 个答案，题目由我写的算法自动拆笔画生成，再用人工标注检查质量。",
+        en: "How many characters hide inside one? Pick a few strokes and see what they spell. 200 levels and 3,352 answers, generated by my own stroke-splitting algorithm and checked against human labels.",
       },
       technologies: ["React", "TypeScript", "Python", "SVG"],
       image: "/projects/hanzi-hunt.webp",
@@ -205,8 +167,8 @@ export const DATA = {
       dates: { zh: "2026.12 – 至今", en: "2026.12 – Present" },
       status: STATUS.live,
       description: {
-        zh: "像素风闯关游戏：控制缆车的快慢，躲开障碍，把小猫小狗平安送到终点。300 关由程序生成，并由机器人自动试玩，确认能通关。",
-        en: "A pixel-art ride: control the cable car's speed, dodge obstacles and bring the pets home safely. 300 generated levels, each play-tested by a bot to make sure it can be cleared.",
+        zh: "开着缆车送小猫小狗回家，看准时机加速、刹车，躲开路上的障碍。300 关都由程序生成，每一关都让机器人先跑通过。",
+        en: "Drive a cable car full of cats and dogs, speeding up and braking to dodge what's in the way. All 300 levels are generated, and a bot has to clear each one first.",
       },
       technologies: ["Cocos Creator", "TypeScript", "Pixel Art"],
       image: "/projects/pet-skyride.webp",
@@ -217,8 +179,8 @@ export const DATA = {
       dates: { zh: "2026.11 – 至今", en: "2026.11 – Present" },
       status: STATUS.live,
       description: {
-        zh: "解压小游戏：拔毛、挤痘、清黑头，把一张脸清理干净。重点打磨触控手感，皮肤会跟着手指拉伸、回弹。",
-        en: "A stress-relief game: pluck, pop and clear until the face is clean. Built around touch, with skin that stretches and springs back under your finger.",
+        zh: "拔毛、挤痘、清黑头，看着一张脸慢慢变干净。花了最多时间调手感：皮肤会跟着手指拉伸，松手再弹回去。",
+        en: "Pluck, pop and clear until the face is clean. Most of the work went into the feel: skin stretches with your finger and springs back when you let go.",
       },
       technologies: ["Cocos Creator", "TypeScript", "Shader"],
       image: "/projects/pimple-pop-spa.webp",
@@ -229,11 +191,23 @@ export const DATA = {
       dates: { zh: "2026.11", en: "2026.11" },
       status: STATUS.live,
       description: {
-        zh: "像素风光线解谜：在漆黑的场景里转动镜子，把光引向沉睡的晶石。共 15 关，全部点亮时，整幅像素画会一格一格亮起来。",
-        en: "A pixel-art light puzzle: rotate mirrors in the dark to guide light to sleeping crystals across 15 levels. Light them all and the whole scene comes alive, tile by tile.",
+        zh: "在黑漆漆的画面里转动镜子，把光引到晶石上。全部点亮后，整幅像素画会一格一格亮起来。共 15 关。",
+        en: "Turn mirrors in the dark to guide light to the crystals. Light them all and the pixel painting comes alive, tile by tile. 15 levels.",
       },
       technologies: ["TypeScript", "Canvas", "Pixel Art"],
       image: "/projects/light-pixel.webp",
+    },
+    {
+      title: { zh: "今天吃啥呀", en: "What to Eat Today" },
+      href: "https://dish.xuconnor.com",
+      dates: { zh: "2026.11 – 2026.12", en: "2026.11 – 2026.12" },
+      status: STATUS.online,
+      description: {
+        zh: "不知道吃什么的时候用：看看家里有什么菜能做，或者干脆抽一道。选好以后自动列出买菜清单，还能存成图片。",
+        en: "For when you can't decide what to eat: see what you can cook with what's at home, or just draw a dish. It then writes the shopping list, which you can save as an image.",
+      },
+      technologies: ["JavaScript", "Web", "WeChat Mini Program"],
+      image: "/projects/dish-book.webp",
     },
     {
       title: { zh: "菜园本子", en: "Garden Notebook" },
@@ -241,23 +215,11 @@ export const DATA = {
       dates: { zh: "2026.12", en: "2026.12" },
       status: STATUS.family,
       description: {
-        zh: "专门给妈妈做的种菜记录本：手绘菜地图，点一下就能记浇水、施肥和收成，还会按农时提示当季适合种什么。手机和平板数据同步。",
-        en: "A gardening journal made just for my mom: a hand-drawn plot map, one-tap logs for watering, feeding and harvests, and seasonal planting hints. Syncs between phone and tablet.",
+        zh: "给妈妈做的种菜记录本。菜地画成一张手绘地图，浇水、施肥、收菜点一下就记好，还会提醒这个时节适合种什么。",
+        en: "A garden notebook I made for my mom. Her plots become a hand-drawn map, watering and harvests take one tap to log, and it suggests what to plant this season.",
       },
       technologies: ["React", "TypeScript", "Python", "PWA"],
       image: "/projects/mom-garden.webp",
-    },
-    {
-      title: { zh: "今天吃啥呀", en: "What to Eat Today" },
-      href: "",
-      dates: { zh: "2026.11 – 2026.12", en: "2026.11 – 2026.12" },
-      status: STATUS.beta,
-      description: {
-        zh: "帮你决定今天吃什么：按家里现有的食材找菜，选不出来就抽一抽，定好菜单后自动汇总买菜清单，还能导出成图片。",
-        en: "Decides what to eat today: find dishes by what's in your fridge, draw one at random, then get a combined shopping list you can export as an image.",
-      },
-      technologies: ["WeChat Mini Program", "JavaScript"],
-      image: "/projects/dish-book.webp",
     },
   ],
 } as const;
