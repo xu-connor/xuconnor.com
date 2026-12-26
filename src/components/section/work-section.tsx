@@ -32,9 +32,13 @@ function LogoImage({ src, alt }: { src: string; alt: string }) {
 }
 
 export default function WorkSection() {
-  const { t } = useLang();
+  const { lang, t } = useLang();
   return (
-    <Accordion type="single" collapsible className="w-full grid gap-6">
+    <Accordion
+      type="multiple"
+      defaultValue={DATA.work.slice(0, 1).map((work) => work.company.en + work.start)}
+      className="w-full grid gap-6"
+    >
       {DATA.work.map((work) => (
         <AccordionItem
           key={work.company.en + work.start}
@@ -79,7 +83,11 @@ export default function WorkSection() {
             </div>
           </AccordionTrigger>
           <AccordionContent className="p-0 ml-13 text-xs sm:text-sm text-muted-foreground">
-            {t(work.description)}
+            <ul className="list-disc space-y-1.5 pl-4 pt-1 leading-relaxed">
+              {work.highlights[lang].map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
           </AccordionContent>
         </AccordionItem>
       ))}

@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     locale: "zh_CN",
     alternateLocale: ["en_US"],
     type: "website",
-    images: [{ url: "/me.jpg", width: 256, height: 256 }],
+    images: [{ url: "/og.jpg", width: 1200, height: 630 }],
   },
   robots: {
     index: true,
@@ -44,7 +44,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     title: "徐聪 Cong Xu",
-    card: "summary",
+    card: "summary_large_image",
+    images: ["/og.jpg"],
   },
 };
 

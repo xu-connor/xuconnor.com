@@ -48,6 +48,32 @@ export default function Page() {
               </Avatar>
             </BlurFade>
           </div>
+          <BlurFade delay={BLUR_FADE_DELAY * 2}>
+            <div className="flex flex-wrap gap-3">
+              <a
+                href="#projects"
+                className="inline-flex items-center rounded-xl bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90 transition-colors"
+              >
+                {t({ zh: "看看我的作品", en: "See my work" })}
+              </a>
+              <a
+                href="#contact"
+                className="inline-flex items-center rounded-xl border bg-background px-4 py-2 text-sm font-medium hover:bg-muted transition-colors"
+              >
+                {t({ zh: "联系我", en: "Get in touch" })}
+              </a>
+            </div>
+          </BlurFade>
+          <BlurFade delay={BLUR_FADE_DELAY * 3}>
+            <dl className="grid grid-cols-2 gap-x-6 gap-y-5 border-y py-6 sm:grid-cols-4">
+              {DATA.stats.map((stat) => (
+                <div key={stat.label.en} className="flex flex-col-reverse justify-end gap-1">
+                  <dt className="text-xs leading-snug text-muted-foreground">{t(stat.label)}</dt>
+                  <dd className="text-2xl font-semibold tracking-tight tabular-nums">{t(stat.value)}</dd>
+                </div>
+              ))}
+            </dl>
+          </BlurFade>
         </div>
       </section>
       <section id="about">
@@ -71,6 +97,11 @@ export default function Page() {
             <WorkSection />
           </BlurFade>
         </div>
+      </section>
+      <section>
+        <BlurFade delay={BLUR_FADE_DELAY * 11}>
+          <ProjectsSection />
+        </BlurFade>
       </section>
       <section id="education">
         <div className="flex min-h-0 flex-col gap-y-6">
@@ -130,25 +161,23 @@ export default function Page() {
           <BlurFade delay={BLUR_FADE_DELAY * 9}>
             <h2 className="text-xl font-bold">{t({ zh: "技能", en: "Skills" })}</h2>
           </BlurFade>
-          <div className="flex flex-wrap gap-2">
-            {DATA.skills.map((skill, id) => {
-              const Icon = "icon" in skill ? skill.icon : null;
-              return (
-                <BlurFade key={skill.name} delay={BLUR_FADE_DELAY * 10 + id * 0.05}>
-                  <div className="border bg-background border-border ring-2 ring-border/20 rounded-xl h-8 w-fit px-4 flex items-center gap-2">
-                    {Icon && <Icon className="size-4 rounded overflow-hidden object-contain" />}
-                    <span className="text-foreground text-sm font-medium">{skill.name}</span>
-                  </div>
-                </BlurFade>
-              );
-            })}
-          </div>
+          <BlurFade delay={BLUR_FADE_DELAY * 10}>
+            <dl className="flex flex-col gap-4">
+              {DATA.skills.map((skill) => (
+                <div key={skill.group.en} className="flex flex-col gap-2 sm:flex-row sm:gap-4">
+                  <dt className="w-20 flex-none text-sm text-muted-foreground sm:leading-8">{t(skill.group)}</dt>
+                  <dd className="flex flex-wrap gap-2">
+                    {skill.items.map((item) => (
+                      <span key={item} className="flex h-8 items-center rounded-xl border bg-background px-3 text-sm font-medium">
+                        {item}
+                      </span>
+                    ))}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </BlurFade>
         </div>
-      </section>
-      <section id="projects">
-        <BlurFade delay={BLUR_FADE_DELAY * 11}>
-          <ProjectsSection />
-        </BlurFade>
       </section>
       <section id="contact">
         <BlurFade delay={BLUR_FADE_DELAY * 16}>
