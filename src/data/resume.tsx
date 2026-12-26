@@ -19,8 +19,8 @@ export const DATA = {
         en: "CS master's student at Beihang University. I work on LLM applications and agents, and make small games on the side.",
       },
   summary: {
-        zh: "今年在[字节跳动](/#work)实习，参与搭建了 AIGC 广告视频系统 **VideoFlow**，负责核心架构和生成链路，从方案一路做到上线。再之前在[高德地图](/#work)，用视觉模型和大模型自动生产骑行、步行路线和地铁图文指引。\n\n工作之外，我喜欢和 Coding Agent 一起[做点小东西](/#projects)：有点开就能玩的小游戏，也有给妈妈记菜地的小本子。\n\n本科在重庆大学计算机卓越班，成绩前 10%，保研到北航。拿过国家奖学金、华为奖学金，美赛 Finalist。",
-        en: "This year I interned at [ByteDance](/#work), where I helped build **VideoFlow**, an AIGC ad-video system. I owned the core architecture and generation pipeline and saw it through from design to launch. Before that, at [Amap](/#work), I used vision models and LLMs to automate cycling and walking routes and metro guides.\n\nOutside work, I like [making small things](/#projects) with coding agents: games you can play in one click, and a notebook for my mom's vegetable garden.\n\nI studied in the Elite CS Program at Chongqing University and graduated in the top 10%. Honors include the National Scholarship, Huawei Scholarship and MCM Finalist.",
+        zh: "今年在[字节跳动](/#work)实习，参与搭建了 AIGC 广告视频系统 **VideoFlow**，负责核心架构和生成链路，从方案一路做到上线。再之前在[高德地图](/#work)，用视觉模型和大模型自动生产骑行、步行路线和地铁图文指引。\n\n工作之外，我喜欢和 Coding Agent 一起[做点小东西](/#projects)，大多是点开就能玩的小游戏。\n\n本科在重庆大学计算机卓越班，成绩前 10%，保研到北航。拿过国家奖学金、华为奖学金，美赛 Finalist。",
+        en: "This year I interned at [ByteDance](/#work), where I helped build **VideoFlow**, an AIGC ad-video system. I owned the core architecture and generation pipeline and saw it through from design to launch. Before that, at [Amap](/#work), I used vision models and LLMs to automate cycling and walking routes and metro guides.\n\nOutside work, I like [making small things](/#projects) with coding agents, mostly games you can play in one click.\n\nI studied in the Elite CS Program at Chongqing University and graduated in the top 10%. Honors include the National Scholarship, Huawei Scholarship and MCM Finalist.",
       },
   avatarUrl: "/avatar.jpg",
   skills: [
